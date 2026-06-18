@@ -46,3 +46,13 @@ test('refuses to write through a symlinked target', () => {
   assert.strictEqual(flag.setLevel('terse'), false);
   assert.strictEqual(fs.readFileSync(real, 'utf8'), 'untouched');
 });
+
+test('appendLine refuses to write through a symlinked target', () => {
+  const { dir, flag } = freshConfig();
+  const real = path.join(dir, 'real.txt');
+  fs.writeFileSync(real, 'untouched');
+  const link = flag.paths.history;
+  fs.symlinkSync(real, link);
+  assert.strictEqual(flag.recordTurn('terse'), false);
+  assert.strictEqual(fs.readFileSync(real, 'utf8'), 'untouched');
+});
