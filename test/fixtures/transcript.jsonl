@@ -1,0 +1,4 @@
+{"type":"assistant","message":{"usage":{"output_tokens":100}}}
+{"type":"user","message":{"content":"hi"}}
+{"type":"assistant","message":{"usage":{"output_tokens":300}}}
+{"type":"assistant","message":{"usage":{"output_tokens":200}}}
