@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
-const { parseTranscript, computeStats, formatStats, COEFF } = require('../lib/stats');
+const { parseTranscript, computeStats, formatStats, COEFF, findLatestTranscript } = require('../lib/stats');
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'transcript.jsonl');
 
@@ -23,8 +23,8 @@ test('computeStats builds histogram and conservative savings', () => {
   assert.strictEqual(s.outputTokens, 600);
   assert.strictEqual(s.turns, 3);
   assert.deepStrictEqual(s.histogram, { minimal: 0, terse: 2, full: 1 });
-  // terse: aL = 200*2 = 400; saved = 400 * 0.6/0.4 = 600. full contributes 0.
-  assert.strictEqual(s.estSavedTokens, 600);
+  // terse: aL=400, saved=400*0.4=160; full contributes 0.
+  assert.strictEqual(s.estSavedTokens, 160);
 });
 
 test('full coefficient is zero', () => {
@@ -37,4 +37,8 @@ test('formatStats labels the estimate and shows measured tokens', () => {
   assert.match(txt, /measured/);
   assert.match(txt, /estimate/);
   assert.match(txt, /600/);
+});
+
+test('findLatestTranscript returns null for a nonexistent root directory', () => {
+  assert.strictEqual(findLatestTranscript('/no/such/dir/at/all'), null);
 });

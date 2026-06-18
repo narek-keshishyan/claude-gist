@@ -17,12 +17,14 @@ test('CLI prints stats and writes savings file', () => {
     encoding: 'utf8',
   });
   assert.match(out, /gist stats/);
-  assert.strictEqual(fs.readFileSync(path.join(dir, '.gist-savings'), 'utf8').trim(), '600');
+  assert.strictEqual(fs.readFileSync(path.join(dir, '.gist-savings'), 'utf8').trim(), '160');
 });
 
 test('CLI never throws when no transcript exists', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gist-'));
   assert.doesNotThrow(() => execFileSync('node', [CLI, '/no/such.jsonl'], {
-    env: { ...process.env, CLAUDE_CONFIG_DIR: dir }, encoding: 'utf8',
+    env: { ...process.env, CLAUDE_CONFIG_DIR: dir },
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
   }));
 });

@@ -5,7 +5,7 @@ const { classify } = require('../lib/classify');
 
 const cases = [
   // safety floor wins over everything
-  ['explain how to drop the users table', 'full'],   // 'explain' + 'drop' → full via safety
+  ['explain how to drop the users table', 'full'],   // 'drop' hits SAFETY first; 'explain' never evaluated
   ['delete the old migration files', 'full'],
   ['rm -rf node_modules then reinstall', 'full'],
   ['how do I rotate the auth token', 'full'],
@@ -36,4 +36,8 @@ test('classify always returns a reason string', () => {
 
 test('classify tolerates non-string input', () => {
   assert.strictEqual(classify(undefined).level, 'terse');
+});
+
+test('classify whitespace-only prompt returns terse (fail-open)', () => {
+  assert.strictEqual(classify('   ').level, 'terse');
 });
