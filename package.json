@@ -1,0 +1,10 @@
+{
+  "name": "gist",
+  "version": "0.1.0",
+  "description": "Adaptive verbosity for Claude Code — say enough, no more.",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
