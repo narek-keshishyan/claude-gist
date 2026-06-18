@@ -1,0 +1,7 @@
+{
+  "name": "gist-marketplace",
+  "owner": { "name": "" },
+  "plugins": [
+    { "name": "gist", "source": "./", "description": "Adaptive verbosity for Claude Code." }
+  ]
+}

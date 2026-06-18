@@ -1,0 +1,14 @@
+{
+  "name": "gist",
+  "description": "Adaptive verbosity for Claude Code — picks minimal/terse/full per turn, with a code-enforced safety floor.",
+  "version": "0.1.0",
+  "author": { "name": "" },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/gist-rulebook.js\"", "timeout": 10 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/gist-classify.js\"", "timeout": 10 } ] }
+    ]
+  }
+}
