@@ -1,0 +1,20 @@
+# Dependencies (this project has none, but guard against accidental installs)
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local Claude Code state / runtime flags
+.caveman-active
+.gist-level
+.gist-history
+.gist-savings

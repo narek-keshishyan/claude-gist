@@ -1,6 +1,6 @@
 {
   "name": "gist-marketplace",
-  "owner": { "name": "" },
+  "owner": { "name": "Narek Keshishyan", "url": "https://github.com/narek-keshishyan" },
   "plugins": [
     { "name": "gist", "source": "./", "description": "Adaptive verbosity for Claude Code." }
   ]

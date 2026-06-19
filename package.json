@@ -4,6 +4,24 @@
   "description": "Adaptive verbosity for Claude Code — say enough, no more.",
   "type": "commonjs",
   "private": true,
+  "license": "MIT",
+  "author": "Narek Keshishyan (https://github.com/narek-keshishyan)",
+  "homepage": "https://github.com/narek-keshishyan/claude-gist#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narek-keshishyan/claude-gist.git"
+  },
+  "bugs": {
+    "url": "https://github.com/narek-keshishyan/claude-gist/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "plugin",
+    "tokens",
+    "verbosity",
+    "hooks"
+  ],
   "scripts": {
     "test": "node --test"
   }

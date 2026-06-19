@@ -46,3 +46,9 @@ Opt out of the badge any time with `GIST_STATUSLINE=0` in your environment.
 ```
 npm test
 ```
+
+Pure Node.js, zero runtime dependencies. Tests use the built-in `node:test` runner.
+
+## License
+
+MIT © [Narek Keshishyan](https://github.com/narek-keshishyan). See [LICENSE](LICENSE).
