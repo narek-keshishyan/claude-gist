@@ -1,5 +1,8 @@
 # gist
 
+[![CI](https://github.com/narek-keshishyan/claude-gist/actions/workflows/ci.yml/badge.svg)](https://github.com/narek-keshishyan/claude-gist/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Adaptive verbosity for Claude Code. A heuristic classifier picks a level for every turn — `minimal`, `terse`, or `full` — and a code-enforced safety floor forces full prose on destructive, security-sensitive, or multi-step requests. Code, errors, and your language are always preserved verbatim.
 
 ## How it works
